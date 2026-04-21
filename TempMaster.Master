@@ -1,0 +1,80 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="TempMaster.master.cs"
+    Inherits="TempLoad.TempMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>
+        <asp:Literal ID="pageTitle" runat="server" /></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+</head>
+<body>
+
+    <telerik:RadFormDecorator runat="server" Skin="MetroTouch" DecoratedControls="All" />
+    <form id="form1" runat="server">
+
+        <telerik:RadStyleSheetManager ID="RadStyleSheetManager1" runat="server" />
+        <telerik:RadFormDecorator ID="RadFormDecorator1" runat="server" />
+        <telerik:RadScriptManager ID="RadScriptManager1" runat="server">
+            <Scripts>
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.Core.js" />
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.jQuery.js" />
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.jQueryInclude.js" />
+            </Scripts>
+        </telerik:RadScriptManager>
+        <telerik:RadAjaxPanel runat="server">
+            <div id="container">
+                <div id="banner">
+                    <div id="ua_logo">
+                        <a title="The University of Arizona" href="http://www.arizona.edu" target="_blank">
+                            <img alt="The University of Arizona" src="images/a-line-blue-transp.png" />
+                        </a>
+                    </div>
+                </div>
+                <div id="header">
+                    <a title="Financial Aid" href="http://financialaid.arizona.edu ">
+                        <img title="Office of Scholarships and Financial Aid" id="logo" alt="The University of Arizona presents..."
+                            src="images/banner_photo.jpg" /></a>
+                </div>
+                <div id="main-content" style="overflow: hidden !important;">
+                    <div style="text-align: right;">
+                        Logged in as:
+                <asp:Label ID="lblUserName" runat="server" Font-Bold="True" />
+                        Phone:
+                <asp:Label ID="lblPhone" runat="server" Font-Bold="True" />
+                        Role:
+                <asp:Label ID="lblRole" runat="server" Font-Bold="True" />
+                    </div>
+                    <telerik:RadTabStrip ID="TabStripMenu" runat="server" CausesValidation="False">
+                        <Tabs>
+                            <telerik:RadTab runat="server" NavigateUrl="default.aspx" Text="Enter new loan" />
+                            <telerik:RadTab runat="server" NavigateUrl="~/Money.aspx" Text="Enter Money" />
+                            <telerik:RadTab runat="server" NavigateUrl="~/Users.aspx" Text="Users" />
+                            <telerik:RadTab runat="server" NavigateUrl="~/Reports.aspx" Text="Report" />
+                            <telerik:RadTab runat="server" NavigateUrl="~/Terms.aspx" Text="Term Administraion" />
+                        </Tabs>
+                    </telerik:RadTabStrip>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+                <div id="footer">
+                    <p>
+                        Office of Scholarships and Financial Aid<br />
+                        P.O. Box 210066<br />
+                        <b>520.621.1858 | Fax 520.621.9473</b>
+                        <br />
+                    </p>
+                    <p>
+                        Copyright 2012 @ Arizona Board of Regents <a title="The University of Arizona" href="http://www.arizona.edu">The University of Arizona </a>, Tucson, Arizona
+                    </p>
+                </div>
+            </div>
+
+        </telerik:RadAjaxPanel>
+    </form>
+
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="teste.aspx.cs" Inherits="TempLoad.teste" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <telerik:RadScriptManager ID="RadScriptManager1" runat="server">
+        </telerik:RadScriptManager>
+        <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:TempLoanConnectionString %>"
+            DeleteCommand="DELETE FROM [TempLoanInstances] WHERE [TermLoanInstanceId] = @original_TermLoanInstanceId"
+            InsertCommand="INSERT INTO [TempLoanInstances] ([Term], [FirstName], [LastName], [StudentId], [DepartmentAccountNumber], [ApproverName], [ApproverPhone], [InterestFee], [LoanAmount], [AppFee], [TotalAmountFinanced], [InterestRate], [InterestFormula], [TotalOfPayments], [TotalFinanceCharges], [APR], [DueIn30DaysDate]) VALUES (@Term, @FirstName, @LastName, @StudentId, @DepartmentAccountNumber, @ApproverName, @ApproverPhone, @InterestFee, @LoanAmount, @AppFee, @TotalAmountFinanced, @InterestRate, @InterestFormula, @TotalOfPayments, @TotalFinanceCharges, @APR, @DueIn30DaysDate)"
+            OldValuesParameterFormatString="original_{0}" SelectCommand="SELECT * FROM [TempLoanInstances] ORDER BY [DueIn30DaysDate] DESC"
+            UpdateCommand="UPDATE [TempLoanInstances] SET [Term] = @Term, [FirstName] = @FirstName, [LastName] = @LastName, [StudentId] = @StudentId, [DepartmentAccountNumber] = @DepartmentAccountNumber, [ApproverName] = @ApproverName, [ApproverPhone] = @ApproverPhone, [InterestFee] = @InterestFee, [LoanAmount] = @LoanAmount, [AppFee] = @AppFee, [TotalAmountFinanced] = @TotalAmountFinanced, [InterestRate] = @InterestRate, [InterestFormula] = @InterestFormula, [TotalOfPayments] = @TotalOfPayments, [TotalFinanceCharges] = @TotalFinanceCharges, [APR] = @APR, [DueIn30DaysDate] = @DueIn30DaysDate WHERE [TermLoanInstanceId] = @original_TermLoanInstanceId">
+            <DeleteParameters>
+                <asp:Parameter Name="original_TermLoanInstanceId" Type="Int32" />
+            </DeleteParameters>
+            <InsertParameters>
+                <asp:Parameter Name="Term" Type="String" />
+                <asp:Parameter Name="FirstName" Type="String" />
+                <asp:Parameter Name="LastName" Type="String" />
+                <asp:Parameter Name="StudentId" Type="String" />
+                <asp:Parameter Name="DepartmentAccountNumber" Type="String" />
+                <asp:Parameter Name="ApproverName" Type="String" />
+                <asp:Parameter Name="ApproverPhone" Type="String" />
+                <asp:Parameter Name="InterestFee" Type="Decimal" />
+                <asp:Parameter Name="LoanAmount" Type="Decimal" />
+                <asp:Parameter Name="AppFee" Type="Decimal" />
+                <asp:Parameter Name="TotalAmountFinanced" Type="Decimal" />
+                <asp:Parameter Name="InterestRate" Type="Decimal" />
+                <asp:Parameter Name="InterestFormula" Type="Decimal" />
+                <asp:Parameter Name="TotalOfPayments" Type="Decimal" />
+                <asp:Parameter Name="TotalFinanceCharges" Type="Decimal" />
+                <asp:Parameter Name="APR" Type="Decimal" />
+                <asp:Parameter Name="DueIn30DaysDate" Type="DateTime" />
+            </InsertParameters>
+            <UpdateParameters>
+                <asp:Parameter Name="Term" Type="String" />
+                <asp:Parameter Name="FirstName" Type="String" />
+                <asp:Parameter Name="LastName" Type="String" />
+                <asp:Parameter Name="StudentId" Type="String" />
+                <asp:Parameter Name="DepartmentAccountNumber" Type="String" />
+                <asp:Parameter Name="ApproverName" Type="String" />
+                <asp:Parameter Name="ApproverPhone" Type="String" />
+                <asp:Parameter Name="InterestFee" Type="Decimal" />
+                <asp:Parameter Name="LoanAmount" Type="Decimal" />
+                <asp:Parameter Name="AppFee" Type="Decimal" />
+                <asp:Parameter Name="TotalAmountFinanced" Type="Decimal" />
+                <asp:Parameter Name="InterestRate" Type="Decimal" />
+                <asp:Parameter Name="InterestFormula" Type="Decimal" />
+                <asp:Parameter Name="TotalOfPayments" Type="Decimal" />
+                <asp:Parameter Name="TotalFinanceCharges" Type="Decimal" />
+                <asp:Parameter Name="APR" Type="Decimal" />
+                <asp:Parameter Name="DueIn30DaysDate" Type="DateTime" />
+                <asp:Parameter Name="original_TermLoanInstanceId" Type="Int32" />
+            </UpdateParameters>
+        </asp:SqlDataSource>
+        <telerik:RadGrid ID="RadGrid1" runat="server" AutoGenerateColumns="False" AutoGenerateDeleteColumn="True"
+            DataSourceID="SqlDataSource1" GridLines="None" AllowAutomaticDeletes="True">
+            <MasterTableView DataKeyNames="TermLoanInstanceId" DataSourceID="SqlDataSource1">
+                <CommandItemSettings ExportToPdfText="Export to Pdf"></CommandItemSettings>
+                <Columns>
+                    <telerik:GridBoundColumn DataField="TermLoanInstanceId" DataType="System.Int32" HeaderText="TermLoanInstanceId"
+                        ReadOnly="True" SortExpression="TermLoanInstanceId" UniqueName="TermLoanInstanceId"
+                        Visible="false">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="Term" HeaderText="Term" SortExpression="Term"
+                        UniqueName="Term">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="LastName" HeaderText="LastName" SortExpression="LastName"
+                        UniqueName="LastName">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="FirstName" HeaderText="FirstName" SortExpression="FirstName"
+                        UniqueName="FirstName">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="StudentId" HeaderText="StudentId" SortExpression="StudentId"
+                        UniqueName="StudentId">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="DepartmentAccountNumber" HeaderText="DepartmentAccountNumber"
+                        SortExpression="DepartmentAccountNumber" UniqueName="DepartmentAccountNumber">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="ApproverName" HeaderText="ApproverName" SortExpression="ApproverName"
+                        UniqueName="ApproverName">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="LoanAmount" DataType="System.Decimal" HeaderText="LoanAmount"
+                        SortExpression="LoanAmount" UniqueName="LoanAmount">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="TotalAmountFinanced" DataType="System.Decimal"
+                        HeaderText="TotalAmountFinanced" SortExpression="TotalAmountFinanced" UniqueName="TotalAmountFinanced">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="TotalOfPayments" DataType="System.Decimal" HeaderText="TotalOfPayments"
+                        SortExpression="TotalOfPayments" UniqueName="TotalOfPayments">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="TotalFinanceCharges" DataType="System.Decimal"
+                        HeaderText="TotalFinanceCharges" SortExpression="TotalFinanceCharges" UniqueName="TotalFinanceCharges">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="APR" DataType="System.Decimal" HeaderText="APR"
+                        SortExpression="APR" UniqueName="APR">
+                    </telerik:GridBoundColumn>
+                    <telerik:GridBoundColumn DataField="DueIn30DaysDate" DataType="System.DateTime" HeaderText="DueIn30DaysDate"
+                        SortExpression="DueIn30DaysDate" UniqueName="DueIn30DaysDate">
+                    </telerik:GridBoundColumn>
+                </Columns>
+            </MasterTableView>
+        </telerik:RadGrid>
+    </div>
+    </form>
+</body>
+</html>
